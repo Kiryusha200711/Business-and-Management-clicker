@@ -1,0 +1,59 @@
+capital_tycoon/
+├── main.py                      # Точка входа: инициализация Flet, запуск цикла
+├── requirements.txt             # flet, pyyaml, decimal, jsonschema и т.д.
+├── pyproject.toml               # (опционально) метаданные и зависимости
+│
+├── config/                      # Баланс и настройки (меняются без правки кода)
+│   ├── settings.yaml            # Глобальные константы (tick_rate, start_cash, etc.)
+│   ├── recipes.json             # Производственные цепочки (вход → выход, время)
+│   ├── assets.json              # Рыночные инструменты (волатильность, дивиденды)
+│   └── events.json              # Пул случайных событий с весами и условиями
+│
+├── src/
+│   ├── __init__.py
+│   │
+│   ├── core/                    # ЕДИНЫЙ ИСТОЧНИК ПРАВДЫ (данные)
+│   │   ├── __init__.py
+│   │   ├── state.py             # GameState (dataclass/pydantic), сериализация
+│   │   ├── models.py            # Factory, Resource, MarketAsset, Competitor, Employee
+│   │   └── modifiers.py         # ModifierStack (аддитивные/мультипликативные бонусы)
+│   │
+│   ├── engine/                  # СИМУЛЯЦИЯ (чистая логика, без UI)
+│   │   ├── __init__.py
+│   │   ├── ticker.py            # Игровой цикл, интеграция с ft.Timer
+│   │   ├── economy.py           # Динамика цен, инфляция, макро-фазы
+│   │   ├── production.py        # Расчёт выпуска фабрик, логистика цепочек
+│   │   ├── finance.py           # Кредиты, акции, крипто, недвижимость
+│   │   ├── ai_competitors.py    # Логика AI-компаний, доля рынка
+│   │   ├── event_manager.py     # Генерация и применение событий
+│   │   └── prestige.py          # Расчёт очков престижа, перманентные апгрейды
+│   │
+│   ├── ui/                      # Flet-компоненты и экраны
+│   │   ├── __init__.py
+│   │   ├── app.py               # Главный Layout, навигация, ft.NavigationBar
+│   │   ├── dashboard.py         # Сводка: кэш, доход/сек, макро-индикаторы
+│   │   ├── production_view.py   # Визуализация фабрик, прогресс-бары, апгрейды
+│   │   ├── market_view.py       # Биржа, графики (ft.LineChart), ордера
+│   │   ├── finance_view.py      # Портфель, кредиты, дивиденды
+│   │   ├── management_view.py   # Вкладки: HR, R&D, Маркетинг, Лобби
+│   │   ├── event_popup.py       # Модальные окна событий, выбор действий
+│   │   └── widgets.py           # Переиспользуемые UI-блоки (карточки, бейджи)
+│   │
+│   ├── utils/                   # Утилиты (чистые функции)
+│   │   ├── __init__.py
+│   │   ├── formatters.py        # 1.5M → "1.5M", безопасность больших чисел
+│   │   ├── math_helpers.py      # clamp, safe_pow, compound_interest
+│   │   └── validators.py        # Проверка целостности состояния
+│   │
+│   └── services/                # Кросс-модульные сервисы
+│       ├── __init__.py
+│       ├── save_manager.py      # JSON save/load, миграции версий, бэкапы
+│       └── logger.py            # Игровой лог (ошибки баланса, события)
+│
+├── assets/                      # Иконки, изображения, звуки (если нужны)
+├── saves/                       # Папка для автосохранений (игнорируется в git)
+├── tests/                       # Юнит-тесты экономики (обязательно!)
+│   ├── test_production.py
+│   ├── test_market.py
+│   └── test_save_migration.py
+└── README.md
