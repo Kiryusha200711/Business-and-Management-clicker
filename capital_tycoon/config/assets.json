@@ -1,0 +1,50 @@
+{
+  "assets": [
+    {
+      "symbol": "STOCK_TECH",
+      "name": "Tech Corp Stock",
+      "type": "stock",
+      "base_price": 100.0,
+      "volatility": 0.03,
+      "trend": 0.01,
+      "dividend_rate": 0.02
+    },
+    {
+      "symbol": "STOCK_ENERGY",
+      "name": "Energy Inc Stock",
+      "type": "stock",
+      "base_price": 75.0,
+      "volatility": 0.02,
+      "trend": 0.005,
+      "dividend_rate": 0.04
+    },
+    {
+      "symbol": "BOND_GOV",
+      "name": "Government Bond",
+      "type": "bond",
+      "base_price": 1000.0,
+      "volatility": 0.005,
+      "trend": 0.0,
+      "coupon_rate": 0.03,
+      "maturity_ticks": 120
+    },
+    {
+      "symbol": "CRYPTO_X",
+      "name": "CryptoX",
+      "type": "crypto",
+      "base_price": 500.0,
+      "volatility": 0.15,
+      "trend": 0.02,
+      "dividend_rate": 0.0
+    },
+    {
+      "symbol": "REAL_ESTATE",
+      "name": "Real Estate Fund",
+      "type": "real_estate",
+      "base_price": 10000.0,
+      "volatility": 0.01,
+      "trend": 0.008,
+      "rental_yield": 0.04
+    }
+  ]
+}

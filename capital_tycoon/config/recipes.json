@@ -1,0 +1,49 @@
+{
+  "recipes": [
+    {
+      "id": "raw_materials",
+      "name": "Raw Materials",
+      "inputs": {},
+      "outputs": {"raw_materials": 10},
+      "base_time": 5,
+      "base_speed": 1.0,
+      "unlock_cost": 0
+    },
+    {
+      "id": "components",
+      "name": "Components",
+      "inputs": {"raw_materials": 5},
+      "outputs": {"components": 5},
+      "base_time": 10,
+      "base_speed": 1.0,
+      "unlock_cost": 5000
+    },
+    {
+      "id": "electronics",
+      "name": "Electronics",
+      "inputs": {"components": 3, "raw_materials": 2},
+      "outputs": {"electronics": 2},
+      "base_time": 15,
+      "base_speed": 1.0,
+      "unlock_cost": 25000
+    },
+    {
+      "id": "consumer_goods",
+      "name": "Consumer Goods",
+      "inputs": {"electronics": 1, "components": 2},
+      "outputs": {"consumer_goods": 3},
+      "base_time": 20,
+      "base_speed": 1.0,
+      "unlock_cost": 100000
+    },
+    {
+      "id": "luxury_items",
+      "name": "Luxury Items",
+      "inputs": {"electronics": 2, "consumer_goods": 2, "components": 1},
+      "outputs": {"luxury_items": 1},
+      "base_time": 30,
+      "base_speed": 1.0,
+      "unlock_cost": 500000
+    }
+  ]
+}
